@@ -272,7 +272,7 @@ python -m unittest discover -s tests -v
 ### 当前演示链接（临时隧道）
 
 ```
-https://61271c035f1bf3.app.lhr.life
+https://b8533e39589558.app.lhr.life
 ```
 
 已从外网实测可访问：首页 200、`/api/health` 200、对话接口返回完整测算结果。

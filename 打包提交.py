@@ -211,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--url",
-        default="https://61271c035f1bf3.app.lhr.life",
+        default="https://b8533e39589558.app.lhr.life",
         help="写入 01_在线体验链接.txt 的地址",
     )
     parser.add_argument(
