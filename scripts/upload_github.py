@@ -35,6 +35,25 @@ EXCLUDE_DIRS = {".work", "dist", "__pycache__", ".git", ".idea", ".vscode", ".ve
 EXCLUDE_SUFFIX = {".pyc", ".pyo", ".log"}
 EXCLUDE_NAMES = {".env", ".DS_Store", "Thumbs.db"}
 
+# 只上传项目自身内容，避免把临时文件夹、下载文件带进仓库
+ALLOWED_DIRS = {".github", "data", "docs", "examples", "hydrogreen", "scripts", "tests", "web"}
+ALLOWED_FILES = {
+    "README.md",
+    "requirements.txt",
+    "Dockerfile",
+    "Procfile",
+    "render.yaml",
+    "runtime.txt",
+    ".env.example",
+    ".gitignore",
+    "run.py",
+    "打包提交.py",
+    "部署信息.md",
+    "启动.bat",
+    "发布公网.bat",
+    "上传到GitHub.bat",
+}
+
 SKIP_BIG = 40 * 1024 * 1024
 
 
@@ -88,7 +107,10 @@ def collect_files(allow_workflows: bool = True) -> list[tuple[Path, str]]:
         if path.is_dir():
             continue
         rel = path.relative_to(ROOT)
-        if set(rel.parts) & EXCLUDE_DIRS:
+        top = rel.parts[0] if rel.parts else ""
+        if top in EXCLUDE_DIRS:
+            continue
+        if top not in ALLOWED_DIRS and rel.as_posix() not in ALLOWED_FILES:
             continue
         if path.suffix.lower() in EXCLUDE_SUFFIX or path.name in EXCLUDE_NAMES:
             continue

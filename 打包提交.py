@@ -62,6 +62,24 @@ SOURCE_ITEMS = [
 ]
 SOURCE_DIRS = ["hydrogreen", "web", "tests", "data", "examples", "docs"]
 
+GITHUB_DIRS = {".github", "data", "docs", "examples", "hydrogreen", "scripts", "tests", "web"}
+GITHUB_FILES = {
+    "README.md",
+    "requirements.txt",
+    "Dockerfile",
+    "Procfile",
+    "render.yaml",
+    "runtime.txt",
+    ".env.example",
+    ".gitignore",
+    "run.py",
+    "打包提交.py",
+    "部署信息.md",
+    "启动.bat",
+    "发布公网.bat",
+    "上传到GitHub.bat",
+}
+
 
 def say(msg: str) -> None:
     print(msg)
@@ -106,7 +124,11 @@ def link_text(url: str) -> str:
         "1. 浏览器直接打开上面的链接，无需注册或登录；\n"
         "2. 左侧「快速提问」可一键体验算力测算、水电中和、规模比选、推理能耗、知识问答；\n"
         "3. 也可直接输入，例如：70B 训练 15 万亿 token，30 天完成，在四川部署，需要多少水电来中和？\n\n"
-        "备注：若链接暂时无法打开，请见 04_README使用说明.md 中的「本地运行」章节，\n"
+        "【提交前请完成三件事】\n"
+        "1. 打开 03_智能体设计报告/智能体设计报告.docx，填写封面上的组别、成员、指导教师；\n"
+        "2. 把本压缩包重命名为：XX组_水智绿算_成员1_成员2_成员3_成员4_成员5.zip；\n"
+        "3. 用自己的邮箱把压缩包发到 1806131558@qq.com，邮件主题与压缩包名一致（去掉 .zip）。\n\n"
+        "备注：本链接由演示机临时映射，若打开失败，请见 04_README使用说明.md 的「本地运行」：\n"
         "项目零第三方依赖，解压后执行 python run.py 即可在本地复现全部功能。\n"
         f"打包时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}\n"
     )
@@ -117,6 +139,7 @@ def build_submission(args) -> Path:
     name = f"{args.group}_{args.name}_{'_'.join(args.members)}.zip"
     out = DIST / name
     report = next((p for p in REPORT_CANDIDATES if p.exists()), None)
+    reports = [p for p in REPORT_CANDIDATES if p.exists()]
 
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         zf.writestr("01_在线体验链接.txt", link_text(args.url))
@@ -129,8 +152,9 @@ def build_submission(args) -> Path:
             add_dir(zf, ROOT / d, f"02_项目源码/{d}", skip_suffix=skip)
         add_file(zf, ROOT / "README.md", "02_项目源码/README.md")
 
-        if report is not None:
-            zf.write(report, f"03_智能体设计报告/{report.name}")
+        if reports:
+            for item in reports:
+                zf.write(item, f"03_智能体设计报告/{item.name}")
         else:
             zf.writestr(
                 "03_智能体设计报告/请放入设计报告.txt",
@@ -157,7 +181,10 @@ def build_github(args) -> Path:
     out = DIST / "hydrogreen-llm-github.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for path, rel in iter_files(ROOT):
-            if rel.parts and rel.parts[0] in EXCLUDE_DIRS:
+            top = rel.parts[0] if rel.parts else ""
+            if top in EXCLUDE_DIRS:
+                continue
+            if top not in GITHUB_DIRS and rel.as_posix() not in GITHUB_FILES:
                 continue
             zf.write(path, f"hydrogreen-llm/{rel.as_posix()}")
     return out
@@ -184,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--url",
-        default="https://807a953b18bac1.app.lhr.life",
+        default="https://bde98edb29cc6c.app.lhr.life",
         help="写入 01_在线体验链接.txt 的地址",
     )
     parser.add_argument(
