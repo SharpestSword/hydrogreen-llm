@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>水智绿算 · 水利工程大模型算力与碳中和评估助手</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1f18'/%3E%3Cpath d='M16 6c4 5 7 8.4 7 12a7 7 0 1 1-14 0c0-3.6 3-7 7-12z' fill='%2335d07f'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 4c4.6 5.8 8 9.7 8 13.9a8 8 0 1 1-16 0C8 13.7 11.4 9.8 16 4z" fill="currentColor"/></svg>
+    </div>
+    <div class="brand-text">
+      <h1>水智绿算 <span>HydroGreen-LLM</span></h1>
+      <p>水利工程大模型算力需求与碳中和评估助手</p>
+    </div>
+  </div>
+  <div class="status" id="status">
+    <span class="dot"></span><span id="status-text">连接中…</span>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <section class="panel">
+      <h2>快速提问</h2>
+      <div class="presets" id="presets">
+        <button data-q="70B 模型训练 15 万亿 token，30 天完成，需要多少张 H100？">
+          <strong>算力测算</strong><span>70B × 15T token × 30 天</span>
+        </button>
+        <button data-q="70B 训练 15 万亿 token，在四川部署，需要多少水电来中和？">
+          <strong>水电中和</strong><span>四川部署 · 折算到具体电站</span>
+        </button>
+        <button data-q="对比一下 7B、32B 和 70B 的选型">
+          <strong>规模比选</strong><span>7B / 32B / 70B 碳排对比</span>
+        </button>
+        <button data-q="每天 5000 万 token 推理，70B 模型一年耗多少电，多少碳？">
+          <strong>推理能耗</strong><span>日均 5000 万 token</span>
+        </button>
+        <button data-q="PUE 和 CUE 有什么区别？">
+          <strong>知识问答</strong><span>绿色算力核心指标</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel" id="kb-panel">
+      <h2>知识库 <span class="badge" id="kb-badge">–</span></h2>
+      <ul class="kb-list" id="kb-list"></ul>
+    </section>
+
+    <section class="panel hint">
+      <h2>支持范围</h2>
+      <p>模型：Qwen2.5 / Qwen3 / Llama 3.1 / DeepSeek-V3 / GPT-3 等 <span id="model-count">–</span> 个；加速卡：A100 / A800 / H100 / H800 / H200 / B200 / 昇腾 910B / RTX 4090。</p>
+      <p>测算可指定省份（电网因子与电价）、PUE、绿电占比、MFU、训练方式与工期。</p>
+    </section>
+  </aside>
+
+  <section class="chat">
+    <div class="messages" id="messages" aria-live="polite"></div>
+    <form class="composer" id="composer" autocomplete="off">
+      <textarea id="input" rows="1" placeholder="例如：70B 模型训练 15 万亿 token，30 天完成，需要多少张 H100？" maxlength="2000"></textarea>
+      <button type="submit" id="send" title="发送 (Enter)">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3L3 11.5z" fill="currentColor"/></svg>
+      </button>
+    </form>
+    <p class="disclaimer">测算结果为课程项目量级估算，正式决策请以厂商实测与官方排放因子为准。</p>
+  </section>
+
+  <aside class="insights">
+    <section class="panel">
+      <h2>本次测算</h2>
+      <div class="kpis" id="kpis">
+        <div class="kpi"><span class="kpi-label">GPU 数量</span><span class="kpi-value" id="kpi-gpu">–</span></div>
+        <div class="kpi"><span class="kpi-label">卡时</span><span class="kpi-value" id="kpi-hours">–</span></div>
+        <div class="kpi"><span class="kpi-label">总用电</span><span class="kpi-value" id="kpi-energy">–</span></div>
+        <div class="kpi accent"><span class="kpi-label">碳排放</span><span class="kpi-value" id="kpi-carbon">–</span></div>
+      </div>
+      <div class="chart" id="chart" hidden>
+        <div class="chart-title">减排路径（相对当前方案）</div>
+        <div class="bar-row"><span>当前方案</span><div class="bar"><i id="bar-now"></i></div><b id="bar-now-v"></b></div>
+        <div class="bar-row"><span>迁址云南</span><div class="bar"><i id="bar-yunnan"></i></div><b id="bar-yunnan-v"></b></div>
+        <div class="bar-row"><span>100% 绿电</span><div class="bar"><i id="bar-green"></i></div><b id="bar-green-v"></b></div>
+      </div>
+      <div class="assumptions" id="assumptions"></div>
+    </section>
+
+    <section class="panel">
+      <h2>计算口径</h2>
+      <ul class="formula">
+        <li>FLOPs = 6 × 激活参数 × token 数</li>
+        <li>卡时 = FLOPs ÷ (峰值算力 × MFU × 3600)</li>
+        <li>总用电 = 卡数 × 单卡功率 × 时长 × PUE</li>
+        <li>碳排 = 总用电 × 电网因子</li>
+        <li>需水电 = 碳排 ÷ (电网因子 − 水电因子)</li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

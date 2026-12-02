@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "updated": "2026-11",
+    "note": "国内主要水电站参数，用于把“需要多少绿电”折算为“某座水电站满发多少小时 / 需要多少立方米径流”。装机容量单位为 MW，年均发电量单位为亿 kWh，额定水头单位为 m，综合效率取 0.88（含引水损失与水轮机效率，课程演示值）。",
+    "sources": [
+      "中国长江三峡集团、国家能源集团等公开资料",
+      "《中国水力发电年鉴》公开摘要",
+      "国家能源局全国电力工业统计数据（2024）"
+    ]
+  },
+  "stations": [
+    {
+      "id": "three-gorges",
+      "name": "三峡水电站",
+      "province": "湖北",
+      "river": "长江",
+      "capacity_mw": 22500,
+      "annual_gwh": 111800,
+      "head_m": 80.6,
+      "efficiency": 0.88,
+      "aliases": ["三峡", "three gorges", "sanxia"],
+      "note": "世界最大水电站，年发电量约 1000 亿 kWh 量级。"
+    },
+    {
+      "id": "baihetan",
+      "name": "白鹤滩水电站",
+      "province": "云南",
+      "river": "金沙江",
+      "capacity_mw": 16000,
+      "annual_gwh": 62400,
+      "head_m": 202,
+      "efficiency": 0.90,
+      "aliases": ["白鹤滩", "baihetan"],
+      "note": "单机 100 万千瓦机组，高水头、低耗水。"
+    },
+    {
+      "id": "xiluodu",
+      "name": "溪洛渡水电站",
+      "province": "云南",
+      "river": "金沙江",
+      "capacity_mw": 13860,
+      "annual_gwh": 64000,
+      "head_m": 197,
+      "efficiency": 0.89,
+      "aliases": ["溪洛渡", "xiluodu"],
+      "note": "金沙江下游梯级，与三峡联合调度。"
+    },
+    {
+      "id": "wudongde",
+      "name": "乌东德水电站",
+      "province": "云南",
+      "river": "金沙江",
+      "capacity_mw": 10200,
+      "annual_gwh": 38900,
+      "head_m": 120,
+      "efficiency": 0.89,
+      "aliases": ["乌东德", "wudongde"],
+      "note": "金沙江下游最上游梯级。"
+    },
+    {
+      "id": "xiangjiaba",
+      "name": "向家坝水电站",
+      "province": "四川",
+      "river": "金沙江",
+      "capacity_mw": 6400,
+      "annual_gwh": 30700,
+      "head_m": 100,
+      "efficiency": 0.88,
+      "aliases": ["向家坝", "xiangjiaba"],
+      "note": "兼顾灌溉与航运。"
+    },
+    {
+      "id": "nuozhadu",
+      "name": "糯扎渡水电站",
+      "province": "云南",
+      "river": "澜沧江",
+      "capacity_mw": 5850,
+      "annual_gwh": 23900,
+      "head_m": 187,
+      "efficiency": 0.89,
+      "aliases": ["糯扎渡", "nuozhadu"],
+      "note": "澜沧江中下游龙头水库，调节性能好。"
+    },
+    {
+      "id": "xiaowan",
+      "name": "小湾水电站",
+      "province": "云南",
+      "river": "澜沧江",
+      "capacity_mw": 4200,
+      "annual_gwh": 19000,
+      "head_m": 251,
+      "efficiency": 0.90,
+      "aliases": ["小湾", "xiaowan"],
+      "note": "高坝大库，多年调节。"
+    },
+    {
+      "id": "jinping-i",
+      "name": "锦屏一级水电站",
+      "province": "四川",
+      "river": "雅砻江",
+      "capacity_mw": 3600,
+      "annual_gwh": 16600,
+      "head_m": 240,
+      "efficiency": 0.90,
+      "aliases": ["锦屏一级", "锦屏", "jinping"],
+      "note": "305m 世界最高坝。"
+    },
+    {
+      "id": "jinping-ii",
+      "name": "锦屏二级水电站",
+      "province": "四川",
+      "river": "雅砻江",
+      "capacity_mw": 4800,
+      "annual_gwh": 24200,
+      "head_m": 288,
+      "efficiency": 0.90,
+      "aliases": ["锦屏二级"],
+      "note": "利用 150km 大河湾截弯取直，引水隧洞世界最长。"
+    },
+    {
+      "id": "longyangxia",
+      "name": "龙羊峡水电站",
+      "province": "青海",
+      "river": "黄河",
+      "capacity_mw": 1280,
+      "annual_gwh": 6000,
+      "head_m": 122,
+      "efficiency": 0.88,
+      "aliases": ["龙羊峡", "longyangxia"],
+      "note": "黄河上游龙头水库，与光伏互补（龙羊峡水光互补）。"
+    },
+    {
+      "id": "laxiwa",
+      "name": "拉西瓦水电站",
+      "province": "青海",
+      "river": "黄河",
+      "capacity_mw": 4200,
+      "annual_gwh": 10200,
+      "head_m": 220,
+      "efficiency": 0.90,
+      "aliases": ["拉西瓦", "laxiwa"],
+      "note": "青海境内黄河干流最大电站。"
+    },
+    {
+      "id": "lianghekou",
+      "name": "两河口水电站",
+      "province": "四川",
+      "river": "雅砻江",
+      "capacity_mw": 3000,
+      "annual_gwh": 11000,
+      "head_m": 260,
+      "efficiency": 0.89,
+      "aliases": ["两河口", "lianghekou"],
+      "note": "雅砻江中游龙头水库，多年调节。"
+    }
+  ]
+}

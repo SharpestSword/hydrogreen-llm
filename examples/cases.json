@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "project": "水智绿算 HydroGreen-LLM",
+    "note": "回归测试基准：同一输入应得到同一组关键数字。修改计算参数后请同步更新本文件。",
+    "environment": "Python 3.15 / 离线模式（无 LLM Key）"
+  },
+  "cases": [
+    {
+      "id": "C1",
+      "name": "训练算力与碳排",
+      "question": "70B 模型训练 15 万亿 token，30 天完成，需要多少张 H100？",
+      "expected_tools": ["estimate_training"],
+      "expect": {
+        "gpu_count": 12406,
+        "gpu_hours": 8932186,
+        "facility_kwh": 8128411,
+        "emissions_t": 4525.9
+      }
+    },
+    {
+      "id": "C2",
+      "name": "训练 + 四川水电中和",
+      "question": "70B 训练 15 万亿 token，30 天完成，在四川部署，需要多少水电来中和？",
+      "expected_tools": ["estimate_training", "plan_green_offset"],
+      "expect": {
+        "emissions_t": 2206.05,
+        "required_kwh": 8916936,
+        "station": "向家坝水电站",
+        "full_load_hours": 1.393
+      }
+    },
+    {
+      "id": "C3",
+      "name": "7B/32B/70B 选型对比",
+      "question": "对比一下 7B、32B 和 70B 的选型",
+      "expected_tools": ["compare_models"],
+      "expect": {
+        "models": 3,
+        "emissions_t": [584.8, 2500.4, 4525.9]
+      }
+    },
+    {
+      "id": "C4",
+      "name": "PUE 与 CUE 概念对照",
+      "question": "PUE 和 CUE 有什么区别？",
+      "expected_tools": ["search_knowledge"],
+      "expect": {
+        "contains": ["CUE = PUE × 电网碳排放因子", "数据中心总用电量 ÷ IT 设备用电量"]
+      }
+    },
+    {
+      "id": "C5",
+      "name": "推理能耗",
+      "question": "每天 5000 万 token 推理，70B 模型一年耗多少电，多少碳？",
+      "expected_tools": ["estimate_inference"],
+      "expect": {
+        "gpu_count": 4,
+        "facility_kwh": 15551,
+        "emissions_t": 8.66
+      }
+    },
+    {
+      "id": "C6",
+      "name": "信息不足时追问",
+      "question": "帮我算算大模型要多少电",
+      "expected_tools": [],
+      "expect": {
+        "contains": ["需要补充模型信息"]
+      }
+    },
+    {
+      "id": "C7",
+      "name": "多轮追问：换成云南",
+      "question": "那如果换成云南呢？",
+      "context": "紧接 C2 提问，应继承 70B / 15T / 30 天",
+      "expected_tools": ["estimate_training", "plan_green_offset"],
+      "expect": {
+        "emissions_t": 1604.55,
+        "required_kwh": 9253460,
+        "station": "白鹤滩水电站"
+      }
+    }
+  ]
+}

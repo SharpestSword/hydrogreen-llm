@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "updated": "2026-11",
+    "note": "训练/推理加速卡参数。bf16_tflops_dense 为 BF16/FP16 稠密算力（不含稀疏加速），power_w 为整卡 TDP，rental_cny_per_hour 为国内公有云按需参考价（元/卡/小时，含电费与机位）。",
+    "sources": [
+      "NVIDIA H100/H200/A100/B200 官方规格",
+      "华为昇腾 910B 公开规格",
+      "国内主流云厂商 GPU 实例公开报价（2025）"
+    ]
+  },
+  "gpus": [
+    {
+      "id": "a100-80g",
+      "name": "NVIDIA A100 SXM 80GB",
+      "vendor": "NVIDIA",
+      "bf16_tflops_dense": 312,
+      "fp16_tflops_dense": 312,
+      "hbm_gb": 80,
+      "hbm_bandwidth_gbps": 2039,
+      "power_w": 400,
+      "rental_cny_per_hour": 9.0,
+      "aliases": ["a100", "a100-80g", "a100 80g"],
+      "note": "成熟稳定，生态最好，适合 7B~70B 模型微调。"
+    },
+    {
+      "id": "a800-80g",
+      "name": "NVIDIA A800 80GB",
+      "vendor": "NVIDIA",
+      "bf16_tflops_dense": 312,
+      "fp16_tflops_dense": 312,
+      "hbm_gb": 80,
+      "hbm_bandwidth_gbps": 2039,
+      "power_w": 400,
+      "rental_cny_per_hour": 8.5,
+      "aliases": ["a800", "a800-80g"],
+      "note": "A100 的合规降配版，卡间带宽受限，大规模并行效率略低。"
+    },
+    {
+      "id": "h100-80g",
+      "name": "NVIDIA H100 SXM 80GB",
+      "vendor": "NVIDIA",
+      "bf16_tflops_dense": 494,
+      "fp16_tflops_dense": 494,
+      "hbm_gb": 80,
+      "hbm_bandwidth_gbps": 3350,
+      "power_w": 700,
+      "rental_cny_per_hour": 24.0,
+      "aliases": ["h100", "h100-80g", "h100 sxm"],
+      "note": "当前主流训练卡，Transformer Engine 可进一步提升有效算力。"
+    },
+    {
+      "id": "h800-80g",
+      "name": "NVIDIA H800 80GB",
+      "vendor": "NVIDIA",
+      "bf16_tflops_dense": 494,
+      "fp16_tflops_dense": 494,
+      "hbm_gb": 80,
+      "hbm_bandwidth_gbps": 3350,
+      "power_w": 700,
+      "rental_cny_per_hour": 20.0,
+      "aliases": ["h800", "h800-80g"],
+      "note": "算力与 H100 接近，NVLink 带宽削减，万卡互联效率下降。"
+    },
+    {
+      "id": "h200-141g",
+      "name": "NVIDIA H200 141GB",
+      "vendor": "NVIDIA",
+      "bf16_tflops_dense": 494,
+      "fp16_tflops_dense": 494,
+      "hbm_gb": 141,
+      "hbm_bandwidth_gbps": 4800,
+      "power_w": 700,
+      "rental_cny_per_hour": 28.0,
+      "aliases": ["h200", "h200-141g"],
+      "note": "显存带宽更高，长上下文推理吞吐优势明显。"
+    },
+    {
+      "id": "b200-192g",
+      "name": "NVIDIA B200 192GB",
+      "vendor": "NVIDIA",
+      "bf16_tflops_dense": 2250,
+      "fp16_tflops_dense": 2250,
+      "hbm_gb": 192,
+      "hbm_bandwidth_gbps": 8000,
+      "power_w": 1000,
+      "rental_cny_per_hour": 48.0,
+      "aliases": ["b200", "blackwell"],
+      "note": "Blackwell 架构，单卡算力约为 H100 的 4.5 倍，对供电与液冷要求更高。"
+    },
+    {
+      "id": "ascend-910b",
+      "name": "华为昇腾 910B 64GB",
+      "vendor": "华为",
+      "bf16_tflops_dense": 376,
+      "fp16_tflops_dense": 376,
+      "hbm_gb": 64,
+      "hbm_bandwidth_gbps": 1600,
+      "power_w": 400,
+      "rental_cny_per_hour": 12.0,
+      "aliases": ["910b", "ascend910b", "昇腾910b", "ascend"],
+      "note": "国产替代路线，MindSpore/CANN 生态，适合信创场景。"
+    },
+    {
+      "id": "rtx4090-24g",
+      "name": "NVIDIA RTX 4090 24GB",
+      "vendor": "NVIDIA",
+      "bf16_tflops_dense": 165,
+      "fp16_tflops_dense": 165,
+      "hbm_gb": 24,
+      "hbm_bandwidth_gbps": 1008,
+      "power_w": 450,
+      "rental_cny_per_hour": 2.5,
+      "aliases": ["4090", "rtx4090"],
+      "note": "无 NVLink、消费级卡，适合 7B 级 LoRA 微调与边缘推理。"
+    }
+  ]
+}

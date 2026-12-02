@@ -1,0 +1,24 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test the HTTP server
+        run: |
+          python run.py --port 8123 &
+          sleep 3
+          curl -fsS http://127.0.0.1:8123/api/health
+          curl -fsS -X POST http://127.0.0.1:8123/api/chat \
+            -H "Content-Type: application/json" \
+            -d '{"message":"70B 训练 15 万亿 token，30 天完成，需要多少张 H100？"}'

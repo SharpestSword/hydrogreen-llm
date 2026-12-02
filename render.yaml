@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: hydrogreen-llm
+    runtime: python
+    plan: free
+    buildCommand: "python --version"
+    startCommand: "python run.py --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: PYTHONUNBUFFERED
+        value: "1"

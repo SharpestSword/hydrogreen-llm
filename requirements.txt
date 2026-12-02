@@ -1,0 +1,7 @@
+# 本项目仅使用 Python 标准库，无第三方依赖，无需 pip install。
+# 若需接入在线大模型，也只需通过 HTTP 调用 OpenAI 兼容接口（内置 urllib 实现）。
+#
+# 运行：
+#   python run.py
+# 测试：
+#   python -m unittest discover -s tests -v

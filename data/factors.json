@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "updated": "2026-11",
+    "note": "折算系数集：制冷方案（PUE/WUE）、水电全生命周期排放、绿电替代参数与常用换算系数。所有系数均可在界面上被用户输入覆盖。",
+    "sources": [
+      "《数据中心设计规范》GB 50174",
+      "IPCC AR5 生命周期排放中位数",
+      "国家发展改革委《关于进一步完善分时电价机制的通知》",
+      "全国碳排放权交易市场 2025 年配额价格区间"
+    ]
+  },
+  "cooling": [
+    { "id": "liquid", "name": "冷板式液冷（新建智算中心）", "pue": 1.15, "wue_l_per_kwh": 0.30, "aliases": ["液冷", "冷板", "liquid"] },
+    { "id": "air-advanced", "name": "间接蒸发冷却（先进风冷）", "pue": 1.25, "wue_l_per_kwh": 1.10, "aliases": ["蒸发冷却", "先进风冷", "air-advanced"] },
+    { "id": "air-typical", "name": "常规冷冻水风冷（典型商用）", "pue": 1.40, "wue_l_per_kwh": 1.80, "aliases": ["风冷", "typical", "常规"] },
+    { "id": "legacy", "name": "老旧机房改造", "pue": 1.60, "wue_l_per_kwh": 2.20, "aliases": ["老旧", "legacy"] }
+  ],
+  "factors": {
+    "hydro_lifecycle_emission_kg_per_kwh": 0.024,
+    "coal_lifecycle_emission_kg_per_kwh": 0.95,
+    "standard_coal_g_per_kwh": 300,
+    "tree_absorption_kg_per_year": 18.3,
+    "carbon_price_cny_per_t": 80,
+    "solar_capacity_factor": 0.16,
+    "wind_capacity_factor": 0.25,
+    "hours_per_year": 8760,
+    "tokens_per_capita_year_reference": null,
+    "water_density_kg_per_m3": 1000,
+    "gravity": 9.81,
+    "default_mfu": 0.40,
+    "default_node_overhead": 0.30,
+    "default_green_share": 0.0,
+    "default_training_tokens_ratio": 300
+  }
+}

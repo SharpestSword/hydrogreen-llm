@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "updated": "2026-11",
+    "note": "分省电网平均二氧化碳排放因子（kgCO2/kWh）与一般工商业电价（元/kWh）。因子用于把用电量折算为范围二碳排放；水电、抽蓄集中省份因子显著偏低。课程演示数据，正式测算请替换为生态环境部最新发布的《电力二氧化碳排放因子》与当地目录电价。",
+    "sources": [
+      "生态环境部《2022年电力二氧化碳排放因子》",
+      "各省电网代理购电价格公告（2025）"
+    ],
+    "national_default": "全国"
+  },
+  "regions": [
+    { "id": "全国", "name": "全国平均", "grid_factor": 0.5568, "price": 0.65, "grid": "全国", "aliases": ["全国", "中国", "china", "default"] },
+    { "id": "北京", "name": "北京", "grid_factor": 0.5381, "price": 0.72, "grid": "华北", "aliases": ["北京", "beijing"] },
+    { "id": "天津", "name": "天津", "grid_factor": 0.6878, "price": 0.70, "grid": "华北", "aliases": ["天津"] },
+    { "id": "河北", "name": "河北", "grid_factor": 0.7999, "price": 0.66, "grid": "华北", "aliases": ["河北", "石家庄", "雄安"] },
+    { "id": "山西", "name": "山西", "grid_factor": 0.7652, "price": 0.62, "grid": "华北", "aliases": ["山西", "太原"] },
+    { "id": "内蒙古", "name": "内蒙古", "grid_factor": 0.7792, "price": 0.55, "grid": "华北", "aliases": ["内蒙古", "内蒙", "呼和浩特", "乌兰察布"] },
+    { "id": "辽宁", "name": "辽宁", "grid_factor": 0.6846, "price": 0.64, "grid": "东北", "aliases": ["辽宁", "沈阳", "大连"] },
+    { "id": "吉林", "name": "吉林", "grid_factor": 0.6364, "price": 0.63, "grid": "东北", "aliases": ["吉林", "长春"] },
+    { "id": "黑龙江", "name": "黑龙江", "grid_factor": 0.6251, "price": 0.63, "grid": "东北", "aliases": ["黑龙江", "哈尔滨"] },
+    { "id": "上海", "name": "上海", "grid_factor": 0.5522, "price": 0.75, "grid": "华东", "aliases": ["上海"] },
+    { "id": "江苏", "name": "江苏", "grid_factor": 0.6305, "price": 0.68, "grid": "华东", "aliases": ["江苏", "南京", "苏州"] },
+    { "id": "浙江", "name": "浙江", "grid_factor": 0.5404, "price": 0.70, "grid": "华东", "aliases": ["浙江", "杭州", "宁波"] },
+    { "id": "安徽", "name": "安徽", "grid_factor": 0.6779, "price": 0.65, "grid": "华东", "aliases": ["安徽", "合肥"] },
+    { "id": "福建", "name": "福建", "grid_factor": 0.4655, "price": 0.66, "grid": "华东", "aliases": ["福建", "福州", "厦门"] },
+    { "id": "江西", "name": "江西", "grid_factor": 0.5701, "price": 0.64, "grid": "华中", "aliases": ["江西", "南昌"] },
+    { "id": "山东", "name": "山东", "grid_factor": 0.7026, "price": 0.66, "grid": "华北", "aliases": ["山东", "济南", "青岛"] },
+    { "id": "河南", "name": "河南", "grid_factor": 0.7252, "price": 0.63, "grid": "华中", "aliases": ["河南", "郑州"] },
+    { "id": "湖北", "name": "湖北", "grid_factor": 0.4307, "price": 0.65, "grid": "华中", "aliases": ["湖北", "武汉", "宜昌"] },
+    { "id": "湖南", "name": "湖南", "grid_factor": 0.5049, "price": 0.65, "grid": "华中", "aliases": ["湖南", "长沙"] },
+    { "id": "广东", "name": "广东", "grid_factor": 0.5271, "price": 0.71, "grid": "南方", "aliases": ["广东", "广州", "深圳"] },
+    { "id": "广西", "name": "广西", "grid_factor": 0.4796, "price": 0.62, "grid": "南方", "aliases": ["广西", "南宁"] },
+    { "id": "海南", "name": "海南", "grid_factor": 0.5163, "price": 0.70, "grid": "南方", "aliases": ["海南", "海口", "三亚"] },
+    { "id": "重庆", "name": "重庆", "grid_factor": 0.5066, "price": 0.67, "grid": "华中", "aliases": ["重庆"] },
+    { "id": "四川", "name": "四川", "grid_factor": 0.2714, "price": 0.60, "grid": "西南", "aliases": ["四川", "成都", "雅安", "甘孜"] },
+    { "id": "贵州", "name": "贵州", "grid_factor": 0.5024, "price": 0.58, "grid": "南方", "aliases": ["贵州", "贵阳", "贵安"] },
+    { "id": "云南", "name": "云南", "grid_factor": 0.1974, "price": 0.55, "grid": "南方", "aliases": ["云南", "昆明", "丽江"] },
+    { "id": "陕西", "name": "陕西", "grid_factor": 0.7332, "price": 0.62, "grid": "西北", "aliases": ["陕西", "西安"] },
+    { "id": "甘肃", "name": "甘肃", "grid_factor": 0.4875, "price": 0.52, "grid": "西北", "aliases": ["甘肃", "兰州", "酒泉"] },
+    { "id": "青海", "name": "青海", "grid_factor": 0.2269, "price": 0.50, "grid": "西北", "aliases": ["青海", "西宁", "共和"] },
+    { "id": "宁夏", "name": "宁夏", "grid_factor": 0.6423, "price": 0.51, "grid": "西北", "aliases": ["宁夏", "银川", "中卫"] },
+    { "id": "新疆", "name": "新疆", "grid_factor": 0.6953, "price": 0.48, "grid": "西北", "aliases": ["新疆", "乌鲁木齐", "哈密"] },
+    { "id": "西藏", "name": "西藏", "grid_factor": 0.1621, "price": 0.52, "grid": "西南", "aliases": ["西藏", "拉萨"] }
+  ]
+}
